@@ -1,0 +1,13 @@
+{
+  "name": "clutch-call-multidevice",
+  "version": "1.0.0",
+  "description": "Points-only betting-style classroom game with timer and multi-device support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.8.0"
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clutch Call Player</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Clutch Call Arena 📱 (Player)</h1>
+        <p>Join the room, lock your answer, and try not to blow all your points.</p>
+      </header>
+
+      <section class="card" id="join-card">
+        <h2>Join Game</h2>
+        <p class="hint">
+          Ask your facilitator for the <strong>room code</strong>.
+        </p>
+        <div class="row wrap">
+          <input
+            type="text"
+            id="room-code-input"
+            placeholder="ROOM CODE"
+            style="flex: 0 0 120px"
+          />
+          <input
+            type="text"
+            id="player-name-input"
+            placeholder="Your name or team name"
+            style="flex: 1"
+          />
+        </div>
+        <div class="row">
+          <button id="join-btn" class="primary">Join Game</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="player-main-card">
+        <h2>Game</h2>
+        <p>
+          Room:
+          <span class="badge" id="player-room-code">----</span>
+        </p>
+        <p>
+          You:
+          <span class="badge" id="player-name-label">----</span>
+        </p>
+        <p class="hint">
+          Starting score is <strong>1000 points</strong>. Make smart calls.
+        </p>
+
+        <h3>Question</h3>
+        <div id="question-area" class="question-box">
+          <div id="question-text">Waiting for host to start a round...</div>
+          <ol id="question-options"></ol>
+        </div>
+
+        <div class="row" style="margin-top: 10px">
+          <span>Timer: </span>
+          <span id="player-timer" class="timer">--</span>
+        </div>
+
+        <h3 style="margin-top: 10px">Your Bet</h3>
+        <p class="hint">
+          Choose your option and how many points to risk before the clock hits 0.
+        </p>
+        <div class="row wrap">
+          <label for="choice-select">Choice:</label>
+          <select id="choice-select">
+            <option value="">--</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+          <label for="bet-input">Bet:</label>
+          <input
+            type="number"
+            id="bet-input"
+            min="10"
+            step="10"
+            placeholder="e.g. 100"
+          />
+          <button id="submit-bet-btn" class="primary">Submit / Update Bet</button>
+        </div>
+        <p class="hint" id="bet-status"></p>
+
+        <h3 style="margin-top: 14px">Your Score</h3>
+        <p class="hint">
+          You start at 1000. Go up = you’re cooking. Hit zero = you’re cooked.
+        </p>
+        <div class="badge" id="player-score-label">Score: 1000</div>
+
+        <h3 style="margin-top: 14px">Leaderboard</h3>
+        <div id="player-leaderboard" class="leaderboard"></div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <script src="/socket.io/socket.io.js"></script>
+      <script src="player.js"></script>
+    </div>
+  </body>
+</html>

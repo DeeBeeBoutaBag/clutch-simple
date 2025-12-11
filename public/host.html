@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clutch Call Host</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Clutch Call Arena 🎮 (Host)</h1>
+        <p>Create a room, share the code, fire questions, and control the chaos.</p>
+      </header>
+
+      <section class="card" id="room-setup-card">
+        <h2>1. Create or Join Room</h2>
+        <div class="row">
+          <button id="create-room-btn" class="primary">Create New Room</button>
+        </div>
+        <div class="row">
+          <input
+            type="text"
+            id="join-code-input"
+            placeholder="Enter existing room code (optional)"
+          />
+          <button id="join-room-btn">Join as Host</button>
+        </div>
+        <p class="hint">
+          After you have a code, tell students to go to the player link and enter it.
+        </p>
+      </section>
+
+      <section class="card hidden" id="host-main-card">
+        <h2>Room Control</h2>
+        <p>
+          Room Code:
+          <span class="badge" id="room-code-label">----</span>
+        </p>
+        <p class="hint">
+          Players: have them open <strong>player page</strong> on their phone and
+          enter this code.
+        </p>
+
+        <h3>Connected Players</h3>
+        <div id="players-list" class="player-list"></div>
+
+        <div class="row wrap" style="margin-top: 12px">
+          <button id="reset-game-btn" class="danger">Reset Game (Keep Players)</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="question-card">
+        <h2>2. Question & Timer</h2>
+        <p class="hint">
+          When you start a round, everyone sees this question and the countdown. They
+          must lock in answer + points before it hits 0.
+        </p>
+
+        <label for="question-input">Question / Challenge</label>
+        <textarea
+          id="question-input"
+          rows="2"
+          placeholder="Example: Which strategy is best for a 4th quarter comeback?"
+        ></textarea>
+
+        <div class="row wrap" style="margin-top: 10px">
+          <div style="flex: 1">
+            <label>Option A</label>
+            <input type="text" id="option-a-input" placeholder="e.g. Full court press" />
+          </div>
+          <div style="flex: 1">
+            <label>Option B</label>
+            <input type="text" id="option-b-input" placeholder="e.g. Slow the pace" />
+          </div>
+        </div>
+        <div class="row wrap">
+          <div style="flex: 1">
+            <label>Option C (optional)</label>
+            <input type="text" id="option-c-input" placeholder="e.g. Iso the hot hand" />
+          </div>
+          <div style="flex: 0 0 160px">
+            <label>Time Limit (seconds)</label>
+            <input type="number" id="time-limit-input" value="30" min="5" max="120" />
+          </div>
+        </div>
+
+        <div class="row wrap" style="margin-top: 8px">
+          <button id="start-round-btn" class="primary">Start New Round</button>
+          <div>
+            <span>Round: </span><span id="round-label">0</span>
+          </div>
+          <div>
+            <span>Timer: </span><span id="host-timer" class="timer">--</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="resolve-card">
+        <h2>3. Resolve Round</h2>
+        <p class="hint">
+          After time is up and bets are in, choose the correct answer and hit Resolve.
+        </p>
+        <div class="row">
+          <label for="correct-option-select">Correct Option:</label>
+          <select id="correct-option-select">
+            <option value="">--</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+          <button id="resolve-btn" class="primary">Resolve Round</button>
+        </div>
+
+        <div id="bet-summary" class="hint"></div>
+      </section>
+
+      <section class="card hidden" id="leaderboard-card">
+        <h2>Leaderboard</h2>
+        <p class="hint">Top stack holds the crown 👑</p>
+        <div id="leaderboard" class="leaderboard"></div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="host.js"></script>
+  </body>
+</html>
